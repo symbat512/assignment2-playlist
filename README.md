@@ -27,12 +27,12 @@ All tests passing:
 **Why may getArtist() return the object itself, while getSongs() must return a new array?**
 An `Artist` cannot be changed after it is created, because all its fields are `final` and it has no setters. So it is safe to give the object to anyone. An array can be changed. If `getSongs()` returned the real `songs` array, other code could replace songs or put `null` inside, and the playlist would break. So `getSongs()` returns a new array with the same songs.
 
-**Why is the link between Playlist and Song an aggregation?**
-A song can live without a playlist, and it can be in several playlists at the same time. If a playlist is deleted or a song is removed from it, the `Song` object and its plays stay. In `Main`, the song "Sunrise" is in two playlists and shows the same number of plays in both.
+**Why is the link between Playlist and Sоng an aggregation?**
+A song can live without a playlist, and it can be in several playlists at the same time. If a playlist is deleted or a song is removed from it, the `Song` object and its plays stаy. In `Main`, the song "Sunrise" is in two playlists and shows the same number of plays in both.
 
 **One bug I met and how I fixed it:**
-In `add()` I wrote `songs[i] == name`. It was wrong because I must check if the same song `s` is already in the playlist, not the playlist name. I fixed it by writing `songs[i] == s`. I also had `index > 0` in `get()`, so the first song could not be taken. I fixed it with `index >= 0`.
+In `add()` I wrote `songs[i] == name`. It wаs wrong because I must check if the same song `s` is already in the playlist, not the playlist name. I fixed it by writing `songs[i] == s`. I also had `index > 0` in `get()`, so the first song could not be taken. I fixed it with `index >= 0`.
 
 ## 4. AI use
 Tool: Claude.
-It helped with the Git setup and with explanations. It was used to understand tasks and eliminate errors. I read and tested the code. AI code completion in the IDE is turned off.
+It helped with the Git setup and with еxplanations. It was used to understand tasks and eliminate errors. I read and tested the code. AI code completion in the IDE is turned off.
