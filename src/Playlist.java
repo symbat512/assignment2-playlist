@@ -14,4 +14,37 @@ public class Playlist {
         this.songs = new Song[size];
         this.count = 0;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public int getCapacity() {
+        return songs.length;
+    }
+
+    public boolean add(Song s) {
+        if (s == null || count == songs.length) {
+            return false;
+        }
+        for (int i = 0; i < count; i++) {
+            if (songs[i] == s) {
+                return false;
+            }
+        }
+        songs[count] = s;
+        count++;
+        return true;
+    }
+
+    public Song get(int index) {
+        if (index >= 0 && index < count) {
+            return songs[index];
+        }
+        return null;
+    }
 }
