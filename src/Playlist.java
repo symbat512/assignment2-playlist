@@ -94,4 +94,25 @@ public class Playlist {
         }
         return best;
     }
+
+    public Song[] getSongs() {
+        Song[] copy = new Song[count];
+        for (int i = 0; i < count; i++) {
+            copy[i] = songs[i];
+        }
+        return copy;
+    }
+
+    public String toString() {
+        int total = totalSeconds();
+        return name + ": " + count + "/" + songs.length + ", "
+                + String.format("%d:%02d", total / 60, total % 60);
+    }
+
+    public void printReport() {
+        System.out.println(toString());
+        for (int i = 0; i < count; i++) {
+            System.out.println((i + 1) + ". " + songs[i]);
+        }
+    }
 }
