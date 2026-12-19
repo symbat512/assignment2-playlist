@@ -70,4 +70,28 @@ public class Playlist {
         songs[index - 1] = temp;
         return true;
     }
+
+    public void playAll() {
+        for (int i = 0; i < count; i++) {
+            songs[i].play();
+        }
+    }
+
+    public int totalSeconds() {
+        int sum = 0;
+        for (int i = 0; i < count; i++) {
+            sum += songs[i].getSeconds();
+        }
+        return sum;
+    }
+
+    public Song mostPlayed() {
+        Song best = null;
+        for (int i = 0; i < count; i++) {
+            if (best == null || songs[i].getPlays() > best.getPlays()) {
+                best = songs[i];
+            }
+        }
+        return best;
+    }
 }
