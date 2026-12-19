@@ -8,4 +8,28 @@ public class Artist {
         this.genre = (genre == null || genre.isBlank()) ? "other" : genre;
         this.debutYear = (debutYear >= 1900 && debutYear <= 2026) ? debutYear : 0;
     }
+
+
+    public String getName() {
+        return name;
+    }
+
+    public int getDebutYear() {
+        return debutYear;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public boolean isActiveIn(int year) {
+        return debutYear != 0 && year >= debutYear;
+    }
+
+    public String toString() {
+        if (debutYear == 0) {
+            return name + " (" + genre + ")";
+        }
+        return name + " (" + genre + ", since " + debutYear + ")";
+    }
 }
