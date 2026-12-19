@@ -47,4 +47,27 @@ public class Playlist {
         }
         return null;
     }
+
+    public Song remove(int index) {
+        if (index < 0 || index >= count) {
+            return null;
+        }
+        Song removed = songs[index];
+        for (int i = index; i < count - 1; i++) {
+            songs[i] = songs[i + 1];
+        }
+        songs[count - 1] = null;
+        count--;
+        return removed;
+    }
+
+    public boolean moveUp(int index) {
+        if (index < 1 || index > count - 1) {
+            return false;
+        }
+        Song temp = songs[index];
+        songs[index] = songs[index - 1];
+        songs[index - 1] = temp;
+        return true;
+    }
 }
